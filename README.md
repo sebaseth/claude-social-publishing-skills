@@ -25,7 +25,7 @@ Either way it talks to each platform's official API (Instagram Graph API, TikTok
 
 ## Posting at a set time
 
-None of these APIs schedule posts. Claude prepares everything ahead, gets your OK on a card that shows the time, and runs only the final step at that hour from a one-time scheduled task. Your computer has to be on.
+The four platforms don't let an API leave a creator's post scheduled on the platform itself. So Claude offers three ways, all with your OK on a card that shows the time: a scheduler service that holds the post and publishes it with your computer off (Postiz, Buffer, Ayrshare, or Typefully for X and LinkedIn); the platform's own scheduler in its app or website, with everything prepared for you; or a one-time task on your computer that runs only the final step at that hour, if the computer is on.
 
 ## Open and readable
 

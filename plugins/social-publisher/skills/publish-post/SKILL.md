@@ -45,11 +45,13 @@ Rules for the card:
 
 ## Posting at a set time
 
-None of these four APIs schedule posts for you. To post at a set time:
-- Prepare everything first (step 4), and get the OK on the card that shows the time.
-- Save the final call for each platform in `.social-publisher/scheduled/<date-slug>/` with a `README.md` saying what it does and which OK it carries (date of the OK and the exact text).
-- Create a one-time scheduled task (in Claude Code, a scheduled task; elsewhere, `at` or `cron`) that only runs those saved final calls, verifies, and reports. The computer must be on at that time.
-- Or let the creator use the platform's own scheduler in its app or website, and only prepare the text and file.
+None of the four platforms lets an API leave a personal creator's post scheduled on the platform itself (checked December 2026: the Instagram Graph API, X API v2, LinkedIn Posts API and TikTok Content Posting API have no publish-time field). Three ways to post at a set time, best first:
+
+1. **A scheduler service that holds the post.** The service stores the post and publishes it at the time, so the computer can be off. Postiz (open source, its own cloud or self-hosted; also reachable through treg), Buffer and Ayrshare cover Instagram, TikTok, X and LinkedIn; Typefully covers X and LinkedIn. Each needs its own account and plan, and each publishes through its own connection to the networks. The approval card must name the service, and once it's scheduled, tell the creator where to see and cancel it.
+2. **The platform's own scheduler.** Every platform schedules natively in its own app or website: X's composer, Meta Business Suite for Instagram, LinkedIn's post box, TikTok Studio on the web. Prepare the text and the file and let the creator schedule it there. If they ask you to do it in a browser where they're already signed in, the same card and OK apply. For TikTok, the inbox upload (`/v2/post/publish/inbox/video/init/`, scope `video.upload`) sends the video to the creator's TikTok app as a draft to finish and schedule there.
+3. **A one-time task on this computer.** Prepare everything (step 4) and get the OK on the card that shows the time. Save the final call for each platform in `.social-publisher/scheduled/<date-slug>/` with a `README.md` saying what it does and which OK it carries (date of the OK and the exact text). Create a one-time scheduled task (in Claude Code, a scheduled task; elsewhere, `at` or `cron`) that only runs those saved final calls, verifies and reports. The computer must be on at that time.
+
+X has one more route, for advertisers: the Ads API `scheduled_tweets` endpoint (`scheduled_at`, `nullcast: false` for an organic post). It needs Ads API approval and an X Ads account, so offer it only to creators who already have both.
 
 ## Did it go out?
 
