@@ -25,6 +25,13 @@ It uses each platform's official API with developer apps you own:
 
 No third-party posting service sits in the middle, and no password is ever typed for you. The first time, Claude walks you through creating each app and connecting your account. Your keys stay in a local file in your project, out of the chat and out of git.
 
+What you need before the first post (Claude guides you through each step, just say "set up Instagram"):
+
+- **Instagram:** a professional (Business or Creator) account and a Meta developer app.
+- **TikTok:** a TikTok developer app with the Content Posting API.
+- **X:** an X developer account with paid API access.
+- **LinkedIn:** a LinkedIn developer app with "Share on LinkedIn" (it must be linked to a LinkedIn Page).
+
 Each platform has its own rules for new apps: TikTok, for example, keeps posts from unaudited apps private until its review passes. The setup guide tells you what each one needs.
 
 ## Posting at a set time
