@@ -1,6 +1,6 @@
 ---
 name: publish-post
-description: Publishes a short video or a text post to Instagram (Reels), TikTok, X and LinkedIn through each platform's official API, using the creator's own developer credentials. Prepares everything (uploads, captions, the time), shows one approval card per post and posts only after an explicit, fresh OK. Also sets up the credentials the first time and runs a post at a set time. Use when someone says "publish it", "post this to Instagram/TikTok/X/LinkedIn", "upload the reel", "schedule it for 10am", "cross-post this video", or hands over a finished video and a caption to put online.
+description: Publishes a short video or a text post to Instagram (Reels), TikTok, X and LinkedIn through each platform's official API, connected the easy way with treg or with the creator's own developer apps. Prepares everything (uploads, captions, the time), shows one approval card per post and posts only after an explicit, fresh OK. Also sets up the credentials the first time and runs a post at a set time. Use when someone says "publish it", "post this to Instagram/TikTok/X/LinkedIn", "upload the reel", "schedule it for 10am", "cross-post this video", or hands over a finished video and a caption to put online.
 ---
 
 # Publish post
@@ -57,18 +57,23 @@ Before any retry, check: X (`GET /2/users/:id/tweets`), Instagram (`GET /{ig-use
 
 ## Setup
 
-The first time, and whenever a token is missing or expired:
+The first time, and whenever a connection is missing or expired. There are two routes; **offer treg first**:
 
-1. **One developer app per platform, owned by the creator.** Walk them through it with `reference/setup.md`. They create the app, accept the platform's terms and complete any review themselves; never do those steps for them.
-2. **Secrets stay out of the chat.** Client secrets and tokens go in `.social-publisher/credentials.env` in the project folder. The creator pastes the client secret into that file themselves. Never ask for a secret in the chat, never print one, never write one into any other file, log or commit. Add `.social-publisher/` to `.gitignore` before writing anything there.
-3. **Tokens.** The OAuth flow for each platform is in `reference/setup.md`: you open the authorization link, the creator approves it in their browser and pastes back the `code` from the redirect address, and you exchange it for tokens, which go straight into the credentials file. Refresh them as each reference says, before they expire.
-4. **Test without posting.** Confirm each token with a read-only call (the account's own profile), and show the creator which account each platform will post as.
+1. **The easy way: treg** (`reference/treg.md`). The creator installs treg, signs in and clicks "connect" once per platform. No developer apps, no reviews, no secrets to handle; calls are billed per use. Every call in this skill then goes through `treg call`, and TikTok posts can be public from day one.
+2. **Your own developer apps** (`reference/setup.md`), only if the creator prefers not to use treg. Free except X, but each platform needs an app and some need a review (TikTok keeps posts private until its audit passes). Steps:
+   - **One developer app per platform, owned by the creator.** They create the app, accept the platform's terms and complete any review themselves; never do those steps for them.
+   - **Secrets stay out of the chat.** Client secrets and tokens go in `.social-publisher/credentials.env` in the project folder. The creator pastes the client secret into that file themselves. Never ask for a secret in the chat, never print one, never write one into any other file, log or commit. Add `.social-publisher/` to `.gitignore` before writing anything there.
+   - **Tokens.** You open the authorization link, the creator approves it in their browser and pastes back the `code` from the redirect address, and you exchange it for tokens, which go straight into the credentials file. Refresh them as each reference says.
+
+Either way, **test without posting**: a read-only call per platform, showing the creator which account it will post as.
 
 ## Code
 
 Uploads in parts are easier with a small helper. The helpers ship as readable code in `reference/tools.md`. Before the first upload, write each block to `.social-publisher/tools/<file name>` exactly as it appears, tell the creator which folder you created, and run it with `python3`. They use only Python's standard library. The helpers never call a "publish" endpoint: that last call is always made separately, after the OK.
 
 ## Platform references
+
+With treg, take the calls from `reference/treg.md`; the platform references still hold the limits, fields and errors.
 
 | Platform | What gets posted | Reference |
 |---|---|---|

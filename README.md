@@ -14,25 +14,14 @@ I built it to publish my own shorts and use it every week. Its rules come from r
 4. **You approve one card.** The exact text, the file, the platforms and the time. Nothing goes out without your explicit OK for that post, and any change means a new card.
 5. **Claude publishes and verifies.** One platform at a time. It checks each post exists, with the video and the full text, before calling it done, and it never reposts blindly when a platform is slow.
 
-## Official APIs, your own accounts
+## Connecting your accounts
 
-It uses each platform's official API with developer apps you own:
+Two ways, and Claude walks you through either one the first time:
 
-- **Instagram:** Instagram Graph API (Reels), for professional accounts.
-- **TikTok:** Content Posting API (Direct Post).
-- **X:** X API v2.
-- **LinkedIn:** Posts API and Videos API, for member posts.
+- **The easy way: [treg](https://treg.to) (recommended).** Install treg, sign in, and click "connect" once for Instagram, TikTok, X and LinkedIn. No developer apps, no reviews, no keys to handle. You pay per use from your treg balance.
+- **Your own developer apps.** Free except X, but each platform needs its own app: Instagram needs a professional account and a Meta developer app; TikTok, an app with the Content Posting API, and posts stay private until TikTok audits it; X, a developer account with paid API access; LinkedIn, an app with "Share on LinkedIn" linked to a LinkedIn Page. Your keys stay in a local file in your project, out of the chat and out of git.
 
-No third-party posting service sits in the middle, and no password is ever typed for you. The first time, Claude walks you through creating each app and connecting your account. Your keys stay in a local file in your project, out of the chat and out of git.
-
-What you need before the first post (Claude guides you through each step, just say "set up Instagram"):
-
-- **Instagram:** a professional (Business or Creator) account and a Meta developer app.
-- **TikTok:** a TikTok developer app with the Content Posting API.
-- **X:** an X developer account with paid API access.
-- **LinkedIn:** a LinkedIn developer app with "Share on LinkedIn" (it must be linked to a LinkedIn Page).
-
-Each platform has its own rules for new apps: TikTok, for example, keeps posts from unaudited apps private until its review passes. The setup guide tells you what each one needs.
+Either way it talks to each platform's official API (Instagram Graph API, TikTok Content Posting API, X API v2, LinkedIn Posts and Videos APIs), and no password is ever typed for you.
 
 ## Posting at a set time
 
