@@ -1,6 +1,6 @@
 {
   "name": "social-publisher",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Publish a short video or a post to Instagram (Reels), TikTok, X and LinkedIn through each platform's official API, connected with treg or your own developer apps. One approval card per post: final text, file, platforms and time. Nothing goes out without your explicit OK.",
   "author": {
     "name": "Sebastián Aldasoro",

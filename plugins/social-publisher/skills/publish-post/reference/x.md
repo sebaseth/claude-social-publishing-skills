@@ -7,6 +7,8 @@ Checked against the docs in December 2026.
 ## Requirements
 - An app in the X developer console with OAuth 2.0 (user context) and scopes `tweet.read tweet.write users.read media offline.access`. `setup.md` covers the flow.
 - **It costs money.** The X API is prepaid, pay per use: in December 2026, $0.015 per post and $0.20 per post that contains a link. Media uploads may be billed too. Tell the creator before the first post and check the current pricing page.
+- **Posts with a link: use the browser.** At $0.20 per linked post, a post or reply that carries a link is cheaper from X's own composer (free), in a browser where the creator is signed in, with the same approval card and OK.
+- **Names with a dot become links.** X turns names like "Character.ai" into a link on its own, and links tend to get less reach. In the main post, write them without the dot ("Character AI") unless the creator wants the link.
 - Credentials file keys: `X_CLIENT_ID`, `X_CLIENT_SECRET` (if the app is confidential), `X_ACCESS_TOKEN` (lasts 2 hours), `X_REFRESH_TOKEN`, `X_USER_ID`.
 
 ## What the API can't do (since 2026)
